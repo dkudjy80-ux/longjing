@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>龙井茶 | 一叶知春</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #F5F9F3;
+      color: #2C3E2C;
+      line-height: 1.6;
+    }
+
+    /* 导航 */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(74, 124, 89, 0.15);
+      z-index: 100;
+      padding: 0 2rem;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo-img {
+      height: 44px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #5A6B5A;
+      font-size: 0.95rem;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #4A7C59;
+      border-bottom-color: #4A7C59;
+    }
+
+    /* 内容区 */
+    .page {
+      display: none;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* 首页：品牌区 */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      color: #4A7C59;
+      font-weight: normal;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .subtitle {
+      color: #8BA888;
+      font-size: 0.9rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto;
+      color: #5A6B5A;
+      font-size: 0.95rem;
+    }
+
+    /* 装饰分隔线 */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(to right, transparent, #4A7C59, transparent);
+    }
+
+    .divider-leaf {
+      width: 24px;
+      height: 24px;
+      color: #4A7C59;
+    }
+
+    /* 产品网格 */
+    .section-title {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #4A7C59;
+      letter-spacing: 0.2em;
+      margin-bottom: 2rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(74, 124, 89, 0.08);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(74, 124, 89, 0.15);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      padding: 1rem 1.2rem 1.2rem;
+    }
+
+    .product-name {
+      font-size: 1.05rem;
+      color: #2C3E2C;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-price {
+      color: #4A7C59;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      background: #EEF5EE;
+      color: #5A8A5C;
+      border-radius: 20px;
+    }
+
+    /* 弹窗 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 1.5rem 2rem 2rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #4A7C59;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: #EEF5EE;
+    }
+
+    .modal-name {
+      font-size: 1.3rem;
+      color: #2C3E2C;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-price {
+      color: #4A7C59;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-desc {
+      color: #5A6B5A;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    /* 底部 */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #8BA888;
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(74, 124, 89, 0.1);
+      margin-top: 3rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+    }
+
+    /* 识茶页 */
+    .identify-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .upload-box {
+      border: 2px dashed #B8D4B3;
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    .upload-box:hover {
+      border-color: #4A7C59;
+      background: #F0F7EF;
+    }
+
+    .upload-box.drag-over {
+      border-color: #4A7C59;
+      background: #E8F3E9;
+    }
+
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      color: #B8D4B3;
+      margin: 0 auto 1rem;
+    }
+
+    .upload-text {
+      color: #8BA888;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .upload-hint {
+      color: #B8D4B3;
+      font-size: 0.75rem;
+    }
+
+    .upload-input {
+      display: none;
+    }
+
+    .preview-box {
+      display: none;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .preview-box.show {
+      display: block;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(74, 124, 89, 0.15);
+      margin-bottom: 1rem;
+    }
+
+    .btn-identify {
+      display: none;
+      width: 100%;
+      padding: 0.9rem;
+      background: #4A7C59;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      letter-spacing: 0.1em;
+    }
+
+    .btn-identify.show {
+      display: block;
+    }
+
+    .btn-identify:hover {
+      background: #3D6A4A;
+    }
+
+    .btn-identify:disabled {
+      background: #A8C4A5;
+      cursor: not-allowed;
+    }
+
+    /* 识别结果 */
+    .result-box {
+      display: none;
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      margin-top: 1.5rem;
+      box-shadow: 0 2px 12px rgba(74, 124, 89, 0.1);
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-title {
+      font-size: 0.8rem;
+      color: #4A7C59;
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .result-content {
+      color: #3A4A3A;
+      font-size: 0.92rem;
+      line-height: 2;
+      white-space: pre-wrap;
+    }
+
+    /* 加载动画 */
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      color: #8BA888;
+    }
+
+    .loading.show {
+      display: block;
+    }
+
+    .loading-dots::after {
+      content: '';
+      animation: dots 1.5s steps(4) infinite;
+    }
+
+    @keyframes dots {
+      0%   { content: ''; }
+      25%  { content: '.'; }
+      50%  { content: '..'; }
+      75%  { content: '...'; }
+      100% { content: ''; }
+    }
+
+    /* 错误提示 */
+    .error-msg {
+      display: none;
+      text-align: center;
+      color: #C0392B;
+      font-size: 0.85rem;
+      padding: 1rem;
+      background: #FDECEA;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" data-page="home"><img src="logo.png" alt="一叶知春" class="logo-img"></a>
+      <ul class="nav-links">
+        <li><a href="#" class="active" data-page="home">首页</a></li>
+        <li><a href="#" data-page="identify">识茶</a></li>
+        <li><a href="#" data-page="about">关于我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 首页 -->
+  <main id="page-home" class="page active">
+    <section class="hero">
+      <h1>龙井茶</h1>
+      <div class="subtitle">西湖 · 明前 · 珍品</div>
+      <p>源自杭州西湖核心产区，精选明前嫩芽，以古法手工炒制，入口甘醇，回味悠长。一杯龙井，半盏江南。</p>
+    </section>
+
+    <div class="divider">
+      <svg class="divider-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 22V12M12 12C12 6 6 3 3 3c0 5 3 9 9 9z"/>
+        <path d="M12 12c0-6 6-9 9-9-1 4-4 7-9 9z"/>
+      </svg>
+    </div>
+
+    <h2 class="section-title">产 品 精 选</h2>
+    <div class="product-grid" id="product-grid"></div>
+  </main>
+
+  <!-- 识茶页 -->
+  <main id="page-identify" class="page">
+    <section class="hero">
+      <h1>拍照识茶</h1>
+      <div class="subtitle">上传茶叶图片 · AI智能识别</div>
+      <p>拍摄或上传茶叶照片，AI将为您识别茶叶品种、产地、等级等信息。</p>
+    </section>
+    <div class="divider">
+      <svg class="divider-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 22V12M12 12C12 6 6 3 3 3c0 5 3 9 9 9z"/>
+        <path d="M12 12c0-6 6-9 9-9-1 4-4 7-9 9z"/>
+      </svg>
+    </div>
+    <div class="identify-wrap">
+      <div class="upload-box" id="upload-box">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <div class="upload-text">点击或拖拽上传茶叶图片</div>
+        <div class="upload-hint">支持 JPG / PNG / WebP，不超过 5MB</div>
+        <input type="file" class="upload-input" id="file-input" accept="image/jpeg,image/png,image/webp">
+      </div>
+
+      <div class="preview-box" id="preview-box">
+        <img class="preview-img" id="preview-img" src="" alt="预览图">
+        <button class="btn-identify" id="btn-identify">开始识别</button>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-dots">AI 正在识别中</div>
+      </div>
+
+      <div class="result-box" id="result-box">
+        <div class="result-title">识 别 结 果</div>
+        <div class="result-content" id="result-content"></div>
+      </div>
+
+      <div class="error-msg" id="error-msg"></div>
+    </div>
+  </main>
+
+  <!-- 关于我们 -->
+  <main id="page-about" class="page">
+    <section class="hero">
+      <h1>关于我们</h1>
+      <div class="subtitle">传 承 与 坚 守</div>
+    </section>
+    <div style="max-width: 600px; margin: 0 auto; color: #5A6B5A; font-size: 0.95rem; line-height: 2;">
+      <p>一叶知春创立于2010年，源自杭州龙井村，传承四代制茶技艺。我们始终坚持"茶为本，质为先"的理念，从茶园管理到成品出库，每一步都严格把控。</p>
+      <br>
+      <p>我们的茶园位于西湖一级保护区内，海拔300-500米，终年云雾缭绕，独特的地理环境赋予了龙井茶无可替代的甘醇与清香。</p>
+      <br>
+      <p>每一叶茶叶，都承载着对传统的敬意与对品质的追求。</p>
+    </div>
+  </main>
+
+  <!-- 详情弹窗 -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <button class="modal-close" id="modal-close">×</button>
+      <img id="modal-img" src="" alt="">
+      <div class="modal-body">
+        <div class="modal-name" id="modal-name"></div>
+        <div class="modal-price" id="modal-price"></div>
+        <div class="modal-desc" id="modal-desc"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 一叶知春 · 西湖龙井 · 品质如一</footer>
+
+  <script>
+    // 产品数据
+    const products = [
+      {
+        id: 1,
+        name: '明前特级狮峰龙井',
+        price: '¥1280 / 100g',
+        desc: '采自狮峰山顶级茶园，明前头采嫩芽，形似碗钉，色泽嫩绿。冲泡后香气清高持久，滋味鲜醇回甘，叶底匀整明亮。每一两皆为手工精挑，是龙井茶中极品。',
+        tags: ['明前', '狮峰', '特级'],
+        image: '1.jpeg'
+      },
+      {
+        id: 2,
+        name: '雨前一级龙井',
+        price: '¥680 / 100g',
+        desc: '雨前时节采摘，一芽一叶或一芽二叶，香气浓郁，滋味醇厚。性价比极高的日常品饮之选，适合追求口味饱满的老茶客。',
+        tags: ['雨前', '一级', '醇厚'],
+        image: '2.jpeg'
+      },
+      {
+        id: 3,
+        name: '梅家坞精品龙井',
+        price: '¥880 / 100g',
+        desc: '梅家坞产区的代表作品，色泽黄翠绿润，香气豆香馥郁，滋味甘鲜爽口。茶汤明亮，是入门龙井的上佳选择。',
+        tags: ['梅家坞', '豆香', '精品'],
+        image: '3.jpeg'
+      },
+      {
+        id: 4,
+        name: '手工炒制贡级龙井',
+        price: '¥1580 / 100g',
+        desc: '全程手工炒制，由三十年经验的老茶师掌锅。扁平光滑挺直，色泽嫩黄，香气兰韵绵长，滋味鲜爽无比，为收藏级珍品。',
+        tags: ['手工', '贡级', '兰香'],
+        image: '4.jpeg'
+      },
+      {
+        id: 5,
+        name: '便携龙井茶包',
+        price: '¥98 / 20袋',
+        desc: '精选龙井茶碎叶，独立三角茶包设计，冷泡热泡皆宜。适合办公室与旅行场景，随时随地品味西湖滋味。',
+        tags: ['便携', '茶包', '冷泡'],
+        image: '5.jpeg'
+      },
+      {
+        id: 6,
+        name: '龙井茶礼盒',
+        price: '¥2680 / 套',
+        desc: '精致木质礼盒，内含三款经典龙井：狮峰、雨前、梅家坞各一罐，配以手工茶具一套。是馈赠亲友的上等之选。',
+        tags: ['礼盒', '套装', '送礼'],
+        image: '6.jpeg'
+      }
+    ];
+
+    // 渲染产品列表
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = products.map(p => `
+        <div class="product-card" data-id="${p.id}">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-price">${p.price}</div>
+            <div class="product-tags">
+              ${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // 点击卡片打开弹窗
+      grid.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = parseInt(card.dataset.id);
+          openModal(id);
+        });
+      });
+    }
+
+    // 打开弹窗
+    function openModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-img').src = p.image;
+      document.getElementById('modal-name').textContent = p.name;
+      document.getElementById('modal-price').textContent = p.price;
+      document.getElementById('modal-desc').textContent = p.desc;
+      document.getElementById('modal-overlay').classList.add('open');
+    }
+
+    // 关闭弹窗
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-overlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+
+    // 导航切换
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const page = link.dataset.page;
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + page).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // 初始化
+    renderProducts();
+
+    // ===== 识茶功能 =====
+    const uploadBox = document.getElementById('upload-box');
+    const fileInput = document.getElementById('file-input');
+    const previewBox = document.getElementById('preview-box');
+    const previewImg = document.getElementById('preview-img');
+    const btnIdentify = document.getElementById('btn-identify');
+    const loading = document.getElementById('loading');
+    const resultBox = document.getElementById('result-box');
+    const resultContent = document.getElementById('result-content');
+    const errorMsg = document.getElementById('error-msg');
+
+    let selectedFile = null;
+    let base64Data = null;
+
+    // 点击上传框触发文件选择
+    uploadBox.addEventListener('click', () => fileInput.click());
+
+    // 拖拽
+    uploadBox.addEventListener('dragover', e => {
+      e.preventDefault();
+      uploadBox.classList.add('drag-over');
+    });
+    uploadBox.addEventListener('dragleave', () => {
+      uploadBox.classList.remove('drag-over');
+    });
+    uploadBox.addEventListener('drop', e => {
+      e.preventDefault();
+      uploadBox.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file) handleFile(file);
+    });
+
+    // 文件选择
+    fileInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (file) handleFile(file);
+    });
+
+    function handleFile(file) {
+      if (!file.type.startsWith('image/')) {
+        showError('请上传图片文件');
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showError('图片大小不能超过 5MB');
+        return;
+      }
+      selectedFile = file;
+      const reader = new FileReader();
+      reader.onload = e => {
+        base64Data = e.target.result;
+        previewImg.src = base64Data;
+        previewBox.classList.add('show');
+        btnIdentify.classList.add('show');
+        hideResult();
+        hideError();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    btnIdentify.addEventListener('click', async () => {
+      if (!base64Data) return;
+      btnIdentify.disabled = true;
+      btnIdentify.textContent = '识别中...';
+      hideResult();
+      hideError();
+      loading.classList.add('show');
+
+      try {
+        const result = await callClaudeAPI(base64Data);
+        resultContent.textContent = result;
+        resultBox.classList.add('show');
+      } catch (err) {
+        showError('识别失败：' + err.message);
+      } finally {
+        loading.classList.remove('show');
+        btnIdentify.disabled = false;
+        btnIdentify.textContent = '开始识别';
+      }
+    });
+
+    async function callClaudeAPI(imageBase64) {
+      const authToken = 'ANTHROPIC_AUTH_TOKEN' in window
+        ? window.ANTHROPIC_AUTH_TOKEN
+        : (document.cookie.match(/ANTHROPIC_AUTH_TOKEN=([^;]+)/) || [])[1]
+        || null;
+
+      // 从 meta 标签读取（由后端注入）
+      const metaToken = document.querySelector('meta[name="api-token"]');
+      const token = authToken || (metaToken ? metaToken.content : null);
+
+      const baseUrl = 'http://103.236.53.153/api';
+
+      const systemPrompt = `你是一位专业的龙井茶鉴别专家。用户会发送一张茶叶图片，请你从以下角度进行分析：
+1. 茶叶品种判断（是否为龙井茶，如是给出具体产区如狮峰、梅家坞等）
+2. 采摘时节（明前 / 雨前 / 其他）
+3. 品质等级（特级 / 一级 / 二级等）
+4. 干茶外形特征描述
+5. 简要品鉴建议
+
+请用中文回答，语言简洁专业，如同与客户交流。`;
+
+      const response = await fetch(`${baseUrl}/v1/messages`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': token || '',
+          'anthropic-version': '2023-06-01',
+          'Authorization': token ? `Bearer ${token}` : ''
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-7',
+          max_tokens: 1024,
+          system: systemPrompt,
+          messages: [{
+            role: 'user',
+            content: [{
+              type: 'image',
+              source: {
+                type: 'base64',
+                media_type: selectedFile.type || 'image/jpeg',
+                data: imageBase64.split(',')[1]
+              }
+            }, {
+              type: 'text',
+              text: '请识别这张图片中的茶叶。'
+            }]
+          }]
+        })
+      });
+
+      if (!response.ok) {
+        const err = await response.text();
+        throw new Error(`请求失败 (${response.status}): ${err}`);
+      }
+
+      const data = await response.json();
+      return data.content?.[0]?.text || '未识别到结果，请重试。';
+    }
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorMsg.classList.add('show');
+    }
+
+    function hideError() {
+      errorMsg.classList.remove('show');
+    }
+
+    function hideResult() {
+      resultBox.classList.remove('show');
+    }
+  </script>
+</body>
+</html>

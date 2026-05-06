@@ -463,6 +463,424 @@
     .error-msg.show {
       display: block;
     }
+
+    /* 品牌故事 */
+    .brand-story {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 2rem 0;
+      box-shadow: 0 8px 32px rgba(74, 124, 89, 0.15);
+    }
+
+    .brand-story img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-story-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 60%, transparent 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 2.5rem;
+    }
+
+    .brand-story-text {
+      text-align: center;
+      color: #fff;
+    }
+
+    .brand-story-text h2 {
+      font-size: 2rem;
+      font-weight: normal;
+      letter-spacing: 0.3em;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .brand-story-text p {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      opacity: 0.85;
+    }
+
+    /* 三大特色 */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 2.5rem 0;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(74, 124, 89, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(74, 124, 89, 0.15);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      background: #EEF5EE;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: #4A7C59;
+    }
+
+    .feature-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .feature-name {
+      font-size: 1rem;
+      color: #2C3E2C;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .feature-desc {
+      font-size: 0.82rem;
+      color: #8BA888;
+      line-height: 1.8;
+    }
+
+    /* 识茶入口Banner */
+    .identify-banner {
+      background: linear-gradient(135deg, #3D6A4A 0%, #4A7C59 50%, #5A9A6A 100%);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      margin: 2.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      color: #fff;
+    }
+
+    .identify-banner-left {
+      flex: 1;
+    }
+
+    .identify-banner h3 {
+      font-size: 1.2rem;
+      font-weight: normal;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.4rem;
+    }
+
+    .identify-banner p {
+      font-size: 0.82rem;
+      opacity: 0.8;
+    }
+
+    .btn-scan {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fff;
+      color: #3D6A4A;
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .btn-scan:hover {
+      background: #F0F7EF;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    .btn-scan svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .brand-story img {
+        height: 280px;
+      }
+      .features {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .identify-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* ===== 文化区块 ===== */
+    .culture-section {
+      margin: 3rem 0;
+    }
+
+    .culture-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .culture-header h2 {
+      font-size: 1.6rem;
+      color: #4A7C59;
+      font-weight: normal;
+      letter-spacing: 0.3em;
+      margin-bottom: 0.5rem;
+    }
+
+    .culture-header p {
+      color: #8BA888;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+    }
+
+    /* 图文交错行 */
+    .culture-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-bottom: 1px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(74,124,89,0.1);
+      min-height: 320px;
+    }
+
+    .culture-row.reverse {
+      direction: rtl;
+    }
+
+    .culture-row.reverse > * {
+      direction: ltr;
+    }
+
+    .culture-img {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .culture-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .culture-row:hover .culture-img img {
+      transform: scale(1.04);
+    }
+
+    .culture-text {
+      background: #fff;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .culture-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      color: #4A7C59;
+      letter-spacing: 0.2em;
+      border: 1px solid #B8D4B3;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .culture-text h3 {
+      font-size: 1.4rem;
+      color: #2C3E2C;
+      font-weight: normal;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .culture-text p {
+      color: #5A6B5A;
+      font-size: 0.88rem;
+      line-height: 2;
+      margin-bottom: 0.8rem;
+    }
+
+    /* 电影海报风格 */
+    .culture-poster {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 24px rgba(74,124,89,0.1);
+    }
+
+    .culture-poster img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.7);
+    }
+
+    .culture-poster-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(44,62,44,0.6) 0%, rgba(74,124,89,0.4) 100%);
+    }
+
+    .culture-poster-content .culture-tag {
+      color: rgba(255,255,255,0.8);
+      border-color: rgba(255,255,255,0.4);
+      margin-bottom: 1.2rem;
+    }
+
+    .culture-poster-content h3 {
+      font-size: 2rem;
+      color: #fff;
+      font-weight: normal;
+      letter-spacing: 0.3em;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .culture-poster-content p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.88rem;
+      line-height: 2;
+      max-width: 580px;
+    }
+
+    /* 时间轴 */
+    .timeline {
+      background: #fff;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      box-shadow: 0 4px 24px rgba(74,124,89,0.1);
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-title .culture-tag {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 1rem;
+    }
+
+    .timeline-title h3 {
+      font-size: 1.4rem;
+      color: #2C3E2C;
+      font-weight: normal;
+      letter-spacing: 0.15em;
+    }
+
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      gap: 1rem;
+    }
+
+    .timeline-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: linear-gradient(to right, #B8D4B3, #4A7C59, #B8D4B3);
+    }
+
+    .timeline-step {
+      text-align: center;
+      position: relative;
+      padding-top: 0;
+    }
+
+    .timeline-dot {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #4A7C59, #5A9A6A);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(74,124,89,0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-step-name {
+      font-size: 1rem;
+      color: #2C3E2C;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.1em;
+    }
+
+    .timeline-step-desc {
+      font-size: 0.78rem;
+      color: #8BA888;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .culture-row {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .culture-img {
+        height: 220px;
+      }
+      .culture-row.reverse {
+        direction: ltr;
+      }
+      .culture-poster img {
+        height: 300px;
+      }
+      .culture-poster-content h3 {
+        font-size: 1.4rem;
+      }
+      .timeline-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .timeline-steps::before {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -487,11 +905,152 @@
       <p>源自杭州西湖核心产区，精选明前嫩芽，以古法手工炒制，入口甘醇，回味悠长。一杯龙井，半盏江南。</p>
     </section>
 
+    <!-- 品牌故事 -->
+    <section class="brand-story">
+      <img src="https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?w=1200&h=500&fit=crop" alt="西湖茶园">
+      <div class="brand-story-overlay">
+        <div class="brand-story-text">
+          <h2>一叶知春，西湖龙井</h2>
+          <p>源自杭州 · 传承四代 · 匠心制茶</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三大特色 -->
+    <section class="features">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div class="feature-name">明前采摘</div>
+        <div class="feature-desc">每年清明前采摘嫩芽，一芽一叶，产量稀缺，滋味最为鲜爽</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M8 3v3M12 3v3M16 3v3M3 8h18M3 12h18M3 16h18"/>
+            <rect x="5" y="5" width="14" height="14" rx="2"/>
+          </svg>
+        </div>
+        <div class="feature-name">古法炒制</div>
+        <div class="feature-desc">沿用"青锅、辉锅"传统工艺，老茶师掌锅，火候精准把控</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="feature-name">西湖原产地</div>
+        <div class="feature-desc">核心产区狮峰、梅家坞一带，海拔适宜，云雾缭绕，品质纯正</div>
+      </div>
+    </section>
+
     <div class="divider">
       <svg class="divider-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <path d="M12 22V12M12 12C12 6 6 3 3 3c0 5 3 9 9 9z"/>
         <path d="M12 12c0-6 6-9 9-9-1 4-4 7-9 9z"/>
       </svg>
+    </div>
+
+    <!-- 茶文化区块 -->
+    <section class="culture-section">
+      <div class="culture-header">
+        <h2>茶 · 文 · 化</h2>
+        <p>千年龙井，一脉相承</p>
+      </div>
+
+      <!-- 龙井茶史：图文交错 -->
+      <div class="culture-row" style="margin-bottom:1.5rem">
+        <div class="culture-img" style="background: linear-gradient(135deg, #2C5F3F 0%, #4A7C59 40%, #7AB893 100%); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:rgba(255,255,255,0.9); padding:2rem;">
+            <div style="font-size:5rem; margin-bottom:1rem;">🍃</div>
+            <div style="font-size:1.8rem; letter-spacing:0.5em; font-weight:normal;">宋</div>
+            <div style="font-size:0.8rem; letter-spacing:0.3em; opacity:0.7; margin-top:0.5rem">西元 960 — 1279</div>
+          </div>
+        </div>
+        <div class="culture-text">
+          <span class="culture-tag">HISTORY · 龙井茶史</span>
+          <h3>宋韵茶香，千年传承</h3>
+          <p>龙井茶始于宋代，北宋时期杭州灵隐、天竺一带已有茶园。南宋时，龙井茶区逐渐形成，据《钱塘县志》记载：「龙井产茶，为两山绝品。」</p>
+          <p>明代，龙井茶创制"青锅"和"辉锅"两道炒制工序，奠定了扁平挺直的外形基础，自此跻身名茶之列，文人墨客多有吟咏。</p>
+        </div>
+      </div>
+
+      <div class="culture-row reverse" style="margin-bottom:1.5rem">
+        <div class="culture-img" style="background: linear-gradient(135deg, #8B6914 0%, #C4922A 40%, #E8C56A 100%); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:rgba(255,255,255,0.95); padding:2rem;">
+            <div style="font-size:4.5rem; font-weight:100; letter-spacing:0.1em; line-height:1; margin-bottom:0.8rem; text-shadow: 0 2px 12px rgba(0,0,0,0.2);">御茶</div>
+            <div style="width:60px; height:1px; background:rgba(255,255,255,0.5); margin:0.8rem auto;"></div>
+            <div style="font-size:0.75rem; letter-spacing:0.4em; opacity:0.8;">清乾隆 · 御赐十八棵</div>
+          </div>
+        </div>
+        <div class="culture-text">
+          <span class="culture-tag">IMPERIAL · 御赐龙井</span>
+          <h3>乾隆御赐，十八棵御茶</h3>
+          <p>清乾隆六次南巡，四次亲临龙井，亲采嫩芽疗愈太后，赐胡公庙前十八棵茶树为"御茶"。自此龙井名扬天下，十八棵御茶树存留至今，被誉为龙井茶之祖。</p>
+          <p>时至今日，这十八棵茶树依旧生长于狮峰山下，每年出产极少量茶叶，是龙井茶历史最珍贵的活见证。</p>
+        </div>
+      </div>
+
+      <!-- 龙井传说：渐变横幅 -->
+      <div class="culture-poster" style="background: linear-gradient(135deg, #1a3a2a 0%, #2C5F3F 35%, #4A7C59 65%, #3a5a45 100%);">
+        <div style="width:100%; height:400px; background: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.05)%22 stroke-width=%221%22/><circle cx=%2280%22 cy=%2270%22 r=%2225%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.05)%22 stroke-width=%221%22/><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.03)%22 stroke-width=%221%22/></svg>') center/cover;"></div>
+        <div class="culture-poster-content">
+          <span class="culture-tag">LEGEND · 龙井传说</span>
+          <h3>虎跑泉与龙井茶</h3>
+          <p>相传龙井村有一口老井，旁种十八棵茶树，大旱之年，一老妪日夜祈祷感动东海龙王，龙王派小龙化作清泉从井底涌出，泉水甘洌清澈，茶树得以复苏，长势更胜从前。</p>
+          <p style="margin-top:0.5rem">村民用此井水泡茶，茶香四溢，滋味甘醇，远胜往昔。人们在井中发现一块形似游龙的石头，便将此井称为"龙井"。虎跑泉与龙井茶相配，更是"西湖双绝"，成为千古佳话。</p>
+        </div>
+      </div>
+
+      <!-- 采制之道：时间轴 -->
+      <div class="timeline">
+        <div class="timeline-title">
+          <span class="culture-tag">CRAFT · 采制之道</span>
+          <h3>从茶园到茶杯，每一步皆是艺术</h3>
+        </div>
+        <div class="timeline-steps">
+          <div class="timeline-step">
+            <div class="timeline-dot">🌿</div>
+            <div class="timeline-step-name">明前采摘</div>
+            <div class="timeline-step-desc">清明前采摘<br>一芽一叶<br>凌晨露水未干时</div>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-dot">☀️</div>
+            <div class="timeline-step-name">摊晾萎凋</div>
+            <div class="timeline-step-desc">薄摊于竹匾<br>自然萎凋4~6小时<br>散去青草气</div>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-dot">🔥</div>
+            <div class="timeline-step-name">青锅辉锅</div>
+            <div class="timeline-step-desc">老茶师掌锅<br>青锅定形辉锅提香<br>全程手工炒制</div>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-dot">🍵</div>
+            <div class="timeline-step-name">品茗入杯</div>
+            <div class="timeline-step-desc">80°水温冲泡<br>玻璃杯观叶舞<br>一杯龙井半盏江南</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 识茶入口Banner -->
+    <div class="identify-banner">
+      <div class="identify-banner-left">
+        <h3>不知道选哪款？拍张照试试</h3>
+        <p>上传茶叶图片，AI 智能识别品种、产地与等级</p>
+      </div>
+      <a href="#" class="btn-scan" id="btn-go-identify">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        拍照识茶
+      </a>
     </div>
 
     <h2 class="section-title">产 品 精 选</h2>
@@ -838,6 +1397,16 @@
     function hideResult() {
       resultBox.classList.remove('show');
     }
+
+    // Banner 跳转识茶页
+    document.getElementById('btn-go-identify').addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+      document.querySelector('[data-page="identify"]').classList.add('active');
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-identify').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   </script>
 </body>
 </html>
